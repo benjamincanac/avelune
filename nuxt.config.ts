@@ -119,6 +119,11 @@ export default defineNuxtConfig({
     // @nuxt/icon's API route) still imports from. Re-enable it so those modules
     // resolve under the Nitro v3 builder.
     nitroAutoImports: true,
+    // Nuxt 5 builds the client and server environments in parallel, and
+    // @nuxt/fonts can leak a font asset it emitted in one into the other's CSS
+    // when the font downloads are slow (CI), failing with "Unable to get file
+    // name for unknown file". Building them one after the other avoids it.
+    parallelBuild: false,
   },
 
   compatibilityDate: 'latest',
